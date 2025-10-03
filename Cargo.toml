@@ -1,0 +1,30 @@
+# Cargo.toml
+[package]
+name = "genitel-client"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+
+[dependencies]
+bevy = "0.15"
+avian3d = { version = "0.2", features = ["3d"] }
+rbx_binary = "0.7"
+rbx_dom_weak = "2.7"
+anyhow = "1.0"
+thiserror = "2.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+rand = "0.8"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+rfd = "0.15"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
